@@ -3,7 +3,7 @@ const Seat = require("../models/Seat");
 
 exports.createEvent = async (req, res) => {
   try {
-    const { name, dateTime, venue, totalSeats } = req.body;
+    const { name, dateTime, venue, totalSeats, imageUrl  } = req.body;
 
     if (!name || !dateTime || !venue || !totalSeats) {
       return res.status(400).json({
@@ -19,7 +19,7 @@ exports.createEvent = async (req, res) => {
       });
     }
 
-    const event = await Event.create({ name, dateTime, venue, totalSeats });
+    const event = await Event.create({ name, dateTime, venue, totalSeats, imageUrl });
 
     // Bulk-create Seat documents for this event — seatNumber 1 through totalSeats.
 

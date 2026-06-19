@@ -30,6 +30,6 @@ const reservationSchema = new mongoose.Schema(
 // expired bookings. The /api/bookings endpoint must independently re-check
 // `expiresAt > Date.now()` itself before confirming, since this TTL deletion
 // is not guaranteed to be instant.
-reservationSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 });
+// reservationSchema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 });
 
 module.exports = mongoose.model("Reservation", reservationSchema);
